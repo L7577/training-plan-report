@@ -13,14 +13,32 @@ A Claude Code skill that generates NSCA-standard strength & conditioning trainin
 ```bash
 # Clone into your project's .claude/skills/
 cd your-project
-git clone https://github.com/<user>/training-plan-report.git .claude/skills/training-plan-report/
+git clone https://github.com/L7577/training-plan-report.git .claude/skills/training-plan-report/
 
 # Or clone elsewhere and symlink
-git clone https://github.com/<user>/training-plan-report.git ~/claude-skills/training-plan-report/
+git clone https://github.com/L7577/training-plan-report.git ~/claude-skills/training-plan-report/
 ln -s ~/claude-skills/training-plan-report/ .claude/skills/training-plan-report
 ```
 
 Claude Code auto-discovers skills under `.claude/skills/`.
+
+### Updating
+
+```bash
+cd .claude/skills/training-plan-report/
+git pull origin main
+```
+
+If you've customized `Template.html` or `SKILL.md` locally, stash first to avoid conflicts:
+
+```bash
+cd .claude/skills/training-plan-report/
+git stash
+git pull origin main
+git stash pop   # resolve conflicts manually if any
+```
+
+Check [CHANGELOG.md](CHANGELOG.md) to see what changed between versions.
 
 ### Usage
 
@@ -93,14 +111,32 @@ MIT
 ```bash
 # 克隆到项目的 .claude/skills/ 目录
 cd your-project
-git clone https://github.com/<user>/training-plan-report.git .claude/skills/training-plan-report/
+git clone https://github.com/L7577/training-plan-report.git .claude/skills/training-plan-report/
 
 # 或者克隆到任意位置，软链接
-git clone https://github.com/<user>/training-plan-report.git ~/claude-skills/training-plan-report/
+git clone https://github.com/L7577/training-plan-report.git ~/claude-skills/training-plan-report/
 ln -s ~/claude-skills/training-plan-report/ .claude/skills/training-plan-report
 ```
 
 Claude Code 会自动发现 `.claude/skills/` 下的技能。
+
+### 更新
+
+```bash
+cd .claude/skills/training-plan-report/
+git pull origin main
+```
+
+如果你自定义过 `Template.html` 或 `SKILL.md`，先暂存本地改动避免冲突：
+
+```bash
+cd .claude/skills/training-plan-report/
+git stash
+git pull origin main
+git stash pop   # 手动处理冲突（如有）
+```
+
+查看 [CHANGELOG.md](CHANGELOG.md) 了解版本间的变更内容。
 
 ### 使用
 
