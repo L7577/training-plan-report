@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  :root {
+    --primary: #0066cc; --primary-light: #e8f0fe; --bg-card: #f8f9fa;
+    --border: #dee2e6; --text: #212529; --text-secondary: #6c757d;
+    --danger: #e63946; --success: #2a9d8f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--text); line-height: 1.6;
+    max-width: 1000px; margin: 0 auto; padding: 40px 24px; background: #fff;
+  }
+  .cover {
+    text-align: center; padding: 40px 0 32px;
+    border-bottom: 3px solid var(--primary); margin-bottom: 32px;
+  }
+  .cover h1 { font-size: 24px; color: var(--primary); margin-bottom: 4px; }
+  .cover .subtitle { font-size: 14px; color: var(--text-secondary); }
+  h2 {
+    font-size: 18px; color: var(--primary);
+    border-left: 4px solid var(--primary); padding-left: 10px; margin: 28px 0 12px;
+  }
+  h3 { font-size: 14px; margin: 14px 0 6px; color: #333; }
+
+  /* === 信息网格 === */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 16px;
+  }
+  .info-grid .label {
+    background: var(--bg-card); padding: 7px 10px;
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .info-grid .value { background: #fff; padding: 7px 10px; font-size: 13px; font-weight: 500; }
+
+  /* === 卡片（仅用于少量文字内容） === */
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px; margin-bottom: 12px;
+  }
+  .card h4 { font-size: 13px; color: var(--primary); margin-bottom: 6px; }
+  .card p, .card li { font-size: 13px; }
+  .card ul, .card ol { padding-left: 18px; margin: 3px 0; }
+  .card li { margin: 2px 0; }
+
+  /* === 通用表格 === */
+  table {
+    width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12px;
+  }
+  thead th {
+    background: var(--primary); color: #fff;
+    padding: 8px 8px; text-align: center; font-weight: 600; font-size: 11px;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 7px 8px; text-align: center; border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  tbody td:first-child { text-align: left; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+  tbody td strong { color: var(--primary); }
+
+  /* === 需求分析综合表 === */
+  .needs-table tbody td { text-align: left; vertical-align: top; line-height: 1.5; }
+  .needs-table tbody td:first-child { width: 100px; font-weight: 600; white-space: nowrap; }
+
+  /* === 损伤评估表 === */
+  .injury-table tbody td { text-align: left; }
+  .injury-table tbody td:first-child { width: 90px; font-weight: 600; }
+  .injury-table tbody td:nth-child(2) { width: 120px; }
+  .injury-table tbody td:nth-child(3) { width: 220px; }
+
+  /* === 练习总览表 === */
+  .exercise-table tbody td { text-align: left; }
+  .exercise-table tbody td:nth-child(1) { width: 70px; font-weight: 600; }
+  .exercise-table tbody td:nth-child(2) { width: 160px; }
+  .exercise-table tbody td:nth-child(3) { width: 60px; text-align: center; }
+  .exercise-table tbody td:nth-child(4) { width: 260px; }
+  .exercise-table .cat-header td { background: var(--primary-light); font-weight: 700; color: var(--primary); }
+
+  /* === 负荷参数表 === */
+  .param-table tbody td { text-align: left; }
+
+  /* === 周期化概览表 === */
+  .overview-table tbody td { text-align: left; vertical-align: top; font-size: 12px; line-height: 1.5; }
+  .overview-table tbody td:first-child { font-weight: 600; width: 80px; }
+
+  /* === 周训练结构表 === */
+  .micro-table tbody td { text-align: left; vertical-align: top; line-height: 1.5; }
+  .micro-table tbody td:first-child { width: 60px; font-weight: 600; }
+  .micro-table tbody td:nth-child(2) { width: 110px; font-weight: 600; }
+
+  /* === 训练表格（中周期） === */
+  .table-title { text-align: center; margin: 28px 0 6px; }
+  .table-title .main { font-size: 16px; font-weight: 700; color: var(--primary); }
+  .table-title .sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+  .training-table thead th { font-size: 10px; padding: 7px 4px; }
+  .training-table tbody td { padding: 6px 4px; font-size: 11px; }
+  .training-table tbody td:first-child { width: 30px; text-align: center; }
+
+  /* === 赛程表 === */
+  .schedule-table thead th { background: #444; }
+  .schedule-table tbody td { font-size: 12px; padding: 8px 4px; }
+  .schedule-table tbody td strong { color: var(--danger); }
+
+  /* === 测试表 === */
+  .test-table tbody td:first-child { width: 150px; font-weight: 600; }
+  .test-table tbody td:last-child { text-align: left; }
+
+  /* === 监控阈值表 === */
+  .monitor-table tbody td { text-align: left; font-size: 12px; }
+  .monitor-table tbody td:first-child { width: 120px; font-weight: 600; }
+  .monitor-table tbody td:nth-child(2) { width: 160px; }
+
+  /* === 中周期进阶概览 === */
+  .progress-table tbody td { text-align: left; font-size: 12px; }
+  .progress-table tbody td:first-child { font-weight: 600; width: 90px; }
+
+  /* === 标签 === */
+  .tag {
+    display: inline-block; font-size: 10px; padding: 1px 6px;
+    border-radius: 10px; margin-left: 3px; vertical-align: middle;
+  }
+  .tag-explosive { background: var(--danger); color: #fff; }
+  .tag-primary { background: var(--primary); color: #fff; }
+  sup { color: var(--danger); font-weight: 700; }
+  .footnote { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* === A4 打印 === */
+  @media print {
+    body { max-width: none; padding: 0; font-size: 10px; line-height: 1.45; }
+    .cover { padding: 12px 0 10px; margin-bottom: 14px; }
+    .cover h1 { font-size: 18px; }
+    h2 { font-size: 14px; margin: 16px 0 6px; }
+    h3 { font-size: 12px; }
+    .card { padding: 8px; margin-bottom: 6px; break-inside: avoid; }
+    table { font-size: 9px; break-inside: avoid; }
+    thead th { padding: 4px 3px; font-size: 8px; }
+    tbody td { padding: 3px 4px; font-size: 9px; }
+    .info-grid { grid-template-columns: repeat(4, 1fr); }
+    @page { size: A4; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>{{TITLE}}</h1>
+  <div class="subtitle">{{SUBTITLE}} · NOP工作室</div>
+</div>
+
+<!-- ===== 1. 运动员档案 ===== -->
+<h2>1. 运动员档案</h2>
+
+<div class="info-grid">
+  <div class="label">性别</div><div class="value">{{GENDER}}</div>
+  <div class="label">年龄</div><div class="value">{{AGE}}</div>
+  <div class="label">身高</div><div class="value">{{HEIGHT}} cm</div>
+  <div class="label">体重</div><div class="value">{{WEIGHT}} kg</div>
+  <div class="label">项目</div><div class="value">{{SPORT}}</div>
+  <div class="label">位置</div><div class="value">{{POSITION}}</div>
+  <div class="label">赛季阶段</div><div class="value">{{SEASON}}</div>
+  <div class="label">训练状态</div><div class="value">{{STATUS}}</div>
+</div>
+
+<div class="card"><h4>训练背景</h4>{{BACKGROUND}}</div>
+<div class="card"><h4>主要目标</h4>{{GOALS}}</div>
+
+<!-- ===== 2. 需求分析 ===== -->
+<h2>2. 需求分析</h2>
+
+{{NEEDS_OVERVIEW}}
+
+<div class="card"><h4>体能测试结果</h4>{{NEEDS_TESTS}}</div>
+<div class="card"><h4>训练优先级</h4>{{NEEDS_PRIORITIES}}</div>
+
+<!-- ===== 3. 练习方案 ===== -->
+<h2>3. 练习方案</h2>
+
+{{EXERCISE_OVERVIEW}}
+
+<div class="card"><h4>训练安排</h4>{{TRAINING_SCHEDULE}}</div>
+<div class="card"><h4>备注</h4>{{EXERCISES_NOTES}}</div>
+
+<!-- ===== 4. 训练方法 ===== -->
+<h2>4. 训练方法</h2>
+
+{{METHOD_OVERVIEW}}
+
+<div class="card"><h4>负荷进阶</h4>{{METHOD_PROGRESSION}}</div>
+<div class="card"><h4>测试方法</h4>{{METHOD_TESTING}}</div>
+<div class="card"><h4>备注</h4>{{METHOD_NOTES}}</div>
+
+<!-- ===== 5. 周期化计划 ===== -->
+<h2>5. 周期化计划</h2>
+
+{{PERIOD_OVERVIEW}}
+
+<!-- ===== 6. 评估与监控 ===== -->
+<h2>6. 评估与监控</h2>
+
+<div class="card"><h4>基线测试指标</h4>{{MONITOR_BASELINE}}</div>
+<div class="card"><h4>训练日志记录</h4>{{MONITOR_LOGGING}}</div>
+
+{{MONITOR_PANEL}}
+
+<!-- ===== 训练表格 ===== -->
+{{TRAINING_TABLES}}
+
+<!-- ===== 比赛周赛程 ===== -->
+{{COMPETITION_SCHEDULE}}
+
+<!-- ===== 测试表格 ===== -->
+{{TEST_TABLE}}
+
+<!-- ===== 计划注释 ===== -->
+{{PROGRAM_NOTES}}
+
+</body>
+</html>
